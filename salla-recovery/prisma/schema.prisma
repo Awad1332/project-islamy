@@ -1,0 +1,201 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  OWNER
+  STAFF
+}
+
+enum FunnelStage {
+  BROWSED
+  VIEWED_PRODUCT
+  ADDED_TO_CART
+  VIEWED_CART
+  STARTED_CHECKOUT
+  SHIPPING
+  PAYMENT
+  PURCHASED
+}
+
+enum TrackEventType {
+  PAGE_VIEW
+  CLICK
+  SCROLL
+  ADD_TO_CART
+  CHECKOUT
+  PURCHASE
+  IDENTIFY
+  LEAVE
+}
+
+enum RecoveryStatus {
+  OPEN
+  CONTACTED
+  RECOVERED
+  DISMISSED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(STAFF)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+/// Single row (id = 1): the store, its tracking key and its connections. Secrets are AES-256-GCM encrypted.
+model Settings {
+  id                   Int       @id @default(1)
+  storeName            String    @default("متجري")
+  publicKey            String    @unique
+  trackingEnabled      Boolean   @default(true)
+  allowedOrigins       String[]  @default([])
+  lastOrigin           String?
+  lastEventAt          DateTime?
+  messageAudience      String    @default("m")
+  // Salla
+  sallaTokenEnc        String?
+  sallaRefreshEnc      String?
+  sallaTokenExpiresAt  DateTime?
+  sallaClientId        String?
+  sallaClientSecretEnc String?
+  sallaWebhookSecretEnc String?
+  sallaStoreName       String?
+  sallaStoreUrl        String?
+  sallaMerchantId      String?
+  sallaVerifiedAt      DateTime?
+  sallaError           String?
+  lastSyncAt           DateTime?
+  lastSyncError        String?
+  // WhatsApp Business (Cloud API), optional
+  waTokenEnc           String?
+  waPhoneNumberId      String?
+  waVerifiedAt         DateTime?
+  waError              String?
+  updatedAt            DateTime  @updatedAt
+}
+
+model Visitor {
+  id               String         @id @default(cuid())
+  visitorKey       String         @unique
+  aliasKeys        String[]       @default([])
+  sallaCustomerId  String?
+  name             String?
+  phone            String?
+  email            String?
+  marketingConsent Boolean        @default(false)
+  device           String?
+  referrer         String?
+  utmSource        String?
+  utmCampaign      String?
+  landingPath      String?
+  firstSeenAt      DateTime       @default(now())
+  lastSeenAt       DateTime       @default(now())
+  sessionsCount    Int            @default(1)
+  lastSessionKey   String?
+  pageViews        Int            @default(0)
+  activeSeconds    Int            @default(0)
+  stage            FunnelStage    @default(BROWSED)
+  cartValue        Int?
+  purchasedAt      DateTime?
+  status           RecoveryStatus @default(OPEN)
+  contactedAt      DateTime?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  events           VisitorEvent[]
+
+  @@index([aliasKeys], type: Gin)
+  @@index([lastSeenAt])
+  @@index([sallaCustomerId])
+}
+
+model VisitorEvent {
+  id          String         @id @default(cuid())
+  visitorId   String
+  visitor     Visitor        @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  sessionKey  String
+  type        TrackEventType
+  path        String
+  pageType    String
+  title       String?
+  x           Int?
+  y           Int?
+  viewportW   Int?
+  docH        Int?
+  scrollPct   Int?
+  durationMs  Int?
+  element     String?
+  href        String?
+  productId   String?
+  productName String?
+  price       Int?
+  step        FunnelStage?
+  device      String?
+  at          DateTime       @default(now())
+
+  @@index([visitorId, at])
+  @@index([path, type, at])
+  @@index([at])
+}
+
+model AbandonedCart {
+  id               String         @id @default(cuid())
+  sallaCartId      String         @unique
+  sallaCustomerId  String?
+  visitorId        String?
+  customerName     String?
+  phone            String?
+  email            String?
+  city             String?
+  marketingConsent Boolean        @default(false)
+  items            Json           @default("[]")
+  total            Int            @default(0)
+  currency         String         @default("SAR")
+  checkoutUrl      String?
+  stage            FunnelStage    @default(ADDED_TO_CART)
+  status           RecoveryStatus @default(OPEN)
+  cartCreatedAt    DateTime?
+  cartUpdatedAt    DateTime?
+  recoveredAt      DateTime?
+  contactedAt      DateTime?
+  syncedAt         DateTime       @default(now())
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([status, cartUpdatedAt])
+  @@index([sallaCustomerId])
+}
+
+model RecoveryContact {
+  id          String   @id @default(cuid())
+  visitorId   String?
+  cartId      String?
+  channel     String
+  recipient   String?
+  body        String
+  status      String
+  error       String?
+  createdById String?
+  createdAt   DateTime @default(now())
+
+  @@index([visitorId])
+  @@index([cartId])
+}
+
+model WebhookLog {
+  id        String   @id @default(cuid())
+  event     String
+  ok        Boolean
+  detail    String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
