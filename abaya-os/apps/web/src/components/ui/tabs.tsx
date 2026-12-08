@@ -2,8 +2,13 @@
 import * as React from 'react';
 import * as T from '@radix-ui/react-tabs';
 import { cn } from '@/lib/utils';
+import { useI18n } from '@/i18n';
 
-export const Tabs = T.Root;
+/** Radix defaults to dir="ltr"; follow the UI locale so Arabic tabs render right-to-left. */
+export const Tabs = ({ dir, ...p }: React.ComponentPropsWithoutRef<typeof T.Root>) => {
+  const { locale } = useI18n();
+  return <T.Root dir={dir ?? (locale === 'ar' ? 'rtl' : 'ltr')} {...p} />;
+};
 export const TabsList = ({ className, ...p }: React.ComponentPropsWithoutRef<typeof T.List>) => (
   <T.List className={cn('inline-flex h-10 items-center gap-1 rounded-lg bg-muted p-1', className)} {...p} />
 );

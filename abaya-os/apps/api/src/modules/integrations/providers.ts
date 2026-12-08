@@ -97,9 +97,9 @@ export const PROVIDERS: Record<IntegrationProvider, ProviderDef> = {
   },
   SALLA: {
     provider: 'SALLA', category: 'commerce',
-    fields: [{ key: 'accessToken', secret: true, required: true }],
+    fields: [{ key: 'accessToken', secret: true, required: true }, { key: 'webhookSecret', secret: true, required: false }],
     verify: (c) => httpOk('https://api.salla.dev/admin/v2/store/info', { headers: { Authorization: `Bearer ${c.accessToken}` } }),
-    capabilities: ['credentials_verified_only'],
+    capabilities: ['abandoned_carts_sync', 'order_customer_webhooks'],
     docs: 'https://docs.salla.dev',
   },
   ZID: {

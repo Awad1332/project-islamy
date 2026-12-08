@@ -8,7 +8,7 @@ A multi-tenant SaaS platform for Saudi abaya brands. Arabic-first RTL UI with En
 | | |
 |---|---|
 | **Stack** | Next.js 15 · TypeScript · Tailwind · shadcn/ui-style components · NestJS 11 · Prisma 6 · PostgreSQL 16 · Redis 7 (BullMQ) · S3/MinIO |
-| **Docs** | [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Integration status](docs/INTEGRATIONS-STATUS.md) |
+| **Docs** | [Architecture](docs/ARCHITECTURE.md) · [Customer recovery](docs/CUSTOMER-RECOVERY.md) · [API](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Integration status](docs/INTEGRATIONS-STATUS.md) |
 | **Tests** | 31 automated tests: VAT & size engine units, API end-to-end (auth, tenant isolation, RBAC, concurrent stock, returns/exchanges, integrations honesty, public API, analytics) |
 
 ## Modules
@@ -19,6 +19,7 @@ A multi-tenant SaaS platform for Saudi abaya brands. Arabic-first RTL UI with En
 - **Inventory** — multi-location, atomic stock movements (no overselling under concurrency), transfers, low-stock alerts.
 - **Orders** — sequential numbers per store, VAT-inclusive/exclusive totals, status machine, manual payment recording, ZATCA Phase-1 QR invoices.
 - **Returns & exchanges** — approve → receive (restock) → complete (refund, or replacement order with value credit).
+- **Customer recovery (Salla)** — storefront tracker, non-buying visitors with pages/products viewed, funnel stage, click heatmaps, abandoned carts from Salla, intent score, recommendations and ready-to-send messages ([guide](docs/CUSTOMER-RECOVERY.md)).
 - **CRM** — customers, tags, notes, measurement profiles, lifetime value.
 - **Size recommendation engine** — merchant-defined measurement ranges and length-by-height tables, fit preference and heel allowance, confidence + reasons.
 - **AI content studio** — Arabic/English product copy via Claude (only after the key is verified), plan credits.
