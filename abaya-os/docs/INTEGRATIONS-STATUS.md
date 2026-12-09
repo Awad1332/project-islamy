@@ -15,7 +15,7 @@ Credentials are encrypted at rest (AES-256-GCM) and only ever returned masked.
 | **WhatsApp Cloud API** | ✅ `GET /{phone-number-id}` | Inbox replies, campaigns, automations (text messages); signed inbound webhook → inbox | Template messages (needed outside Meta's 24-hour window — such sends will **fail** and are recorded as FAILED) |
 | **SMTP** | ✅ `transporter.verify()` | Email campaigns/automations, inbox email replies | Invitation emails (invite links are shown to copy instead) |
 | **Moyasar** | ✅ `GET /v1/payments` | Credential check only | Charging customers, payment links, refunds via API. Order payments/refunds are **recorded manually** |
-| **Salla** | ✅ `GET /admin/v2/store/info` | Customer recovery: abandoned-cart sync (`GET /admin/v2/carts/abandoned`, every 30 min + on demand), signed webhooks (`abandoned.cart`, `abandoned.cart.purchased`, `order.created`, `customer.*`) — see [CUSTOMER-RECOVERY](CUSTOMER-RECOVERY.md). Not yet exercised against a live store | OAuth app flow, product/order sync |
+| **Salla** | ✅ `GET /admin/v2/store/info` | Credential check only | OAuth app flow, product/order sync |
 | **Instagram Graph** | ✅ `GET /{ig-user-id}` | Credential check only | DM ingestion/sending |
 | **Tap Payments** | ❌ | — (stays *Configured — unverified*) | Everything |
 | **Zid** | ❌ | — | Everything |

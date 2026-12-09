@@ -22,7 +22,6 @@ const GROUPS: { key: string; items: Item[] }[] = [
     { href: '/orders', key: 'orders', perm: 'orders:read', simple: true },
     { href: '/returns', key: 'returns', perm: 'returns:read', simple: true },
     { href: '/customers', key: 'customers', perm: 'customers:read', simple: true },
-    { href: '/recovery', key: 'recovery', perm: 'customers:read', simple: true },
     { href: '/inbox', key: 'inbox', perm: 'inbox:read', simple: true },
   ] },
   { key: 'catalog', items: [

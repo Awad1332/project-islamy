@@ -3,7 +3,7 @@
  * Style: lucide line icons, 1.75 stroke, rounded caps — plus a custom abaya glyph for products.
  */
 import {
-  BarChart3, Boxes, Code2, CreditCard, HeartHandshake, History, ImageIcon, LayoutGrid, Megaphone, MessageCircle, Plug, RefreshCcw,
+  BarChart3, Boxes, Code2, CreditCard, History, ImageIcon, LayoutGrid, Megaphone, MessageCircle, Plug, RefreshCcw,
   Ruler, Settings, ShieldCheck, ShoppingBag, Sparkles, Tags, UserRound, UsersRound, type LucideProps,
 } from 'lucide-react';
 import type { ComponentType, SVGProps } from 'react';
@@ -25,7 +25,6 @@ export const ICONS: Record<string, IconC> = {
   orders: ShoppingBag,
   returns: RefreshCcw,
   customers: UserRound,
-  recovery: HeartHandshake,
   inbox: MessageCircle,
   products: AbayaIcon,
   categories: Tags,
@@ -47,7 +46,7 @@ export const ICONS: Record<string, IconC> = {
 /** Route → concept, so page headers pick the same icon as the navigation automatically. */
 export const ROUTE_ICON: [string, string][] = [
   ['/settings/team', 'team'], ['/settings/billing', 'billing'], ['/settings/developer', 'developer'], ['/settings/audit', 'audit'],
-  ['/ai/images', 'images'], ['/dashboard', 'dashboard'], ['/orders', 'orders'], ['/returns', 'returns'], ['/customers', 'customers'], ['/recovery', 'recovery'],
+  ['/ai/images', 'images'], ['/dashboard', 'dashboard'], ['/orders', 'orders'], ['/returns', 'returns'], ['/customers', 'customers'],
   ['/inbox', 'inbox'], ['/products', 'products'], ['/categories', 'categories'], ['/inventory', 'inventory'], ['/sizing', 'sizing'],
   ['/ai', 'ai'], ['/marketing', 'marketing'], ['/analytics', 'analytics'], ['/integrations', 'integrations'], ['/settings', 'settings'], ['/admin', 'admin'],
 ];

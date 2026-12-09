@@ -23,7 +23,6 @@ import { MarketingModule } from './modules/marketing/marketing.module';
 import { InboxModule } from './modules/inbox/inbox.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { DeveloperModule } from './modules/developer/developer.module';
-import { RecoveryModule } from './modules/recovery/recovery.module';
 import { HealthModule } from './modules/health/health.controller';
 
 @Module({
@@ -32,7 +31,7 @@ import { HealthModule } from './modules/health/health.controller';
     ScheduleModule.forRoot(),
     CommonModule, BillingModule, MediaModule, IntegrationsModule, MessagingModule, InventoryModule, OrdersModule,
     AuthModule, StoreModule, AdminModule, CatalogModule, CustomersModule, ReturnsModule, SizingModule,
-    AiModule, MarketingModule, InboxModule, AnalyticsModule, DeveloperModule, RecoveryModule, HealthModule,
+    AiModule, MarketingModule, InboxModule, AnalyticsModule, DeveloperModule, HealthModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },
